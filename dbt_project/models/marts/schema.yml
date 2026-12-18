@@ -1,0 +1,59 @@
+version: 2
+models:
+  - name: dim_customer
+    description: One row per customer.
+    columns:
+      - name: customer_key
+        tests: [unique, not_null]
+      - name: customer_id
+        tests: [unique, not_null]
+      # email has no not_null test: 15 source customers have no email
+      # (see docs/data_quality.md). The gap is reported, not hidden.
+
+  - name: dim_product
+    description: One row per product.
+    columns:
+      - name: product_key
+        tests: [unique, not_null]
+      - name: product_id
+        tests: [unique, not_null]
+      - name: sku
+        tests: [unique]
+
+  - name: dim_date
+    description: One row per calendar day.
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+      - name: month
+        tests:
+          - accepted_values:
+              values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+  - name: fact_order_items
+    description: One row per order item (the grain).
+    columns:
+      - name: order_item_id
+        tests: [unique, not_null]
+      - name: customer_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customer')
+              field: customer_key
+      - name: product_key
+        tests:
+          - relationships:
+              to: ref('dim_product')
+              field: product_key
+      - name: date_key
+        tests:
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+      - name: order_status
+        tests:
+          - accepted_values:
+              values: ['pending', 'processing', 'shipped',
+                       'completed', 'cancelled', 'refunded']
+              quote: true
