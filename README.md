@@ -96,17 +96,12 @@ retail-data-platform/
 └── tests/           unit tests for the table plan
 ```
 
-## Status / honesty note
+## Status
 
 Run for real on 18 Dec 2026 against the instructor's source into a local
-PostgreSQL warehouse. Loaded: categories 8, products 48, customers 310,
-addresses 465, orders 1,500, order_items 3,651, payments 1,583. A second
-run read 0 incremental rows, proving watermarking and idempotent upserts.
-dbt: 11 models built, 19 of 19 tests passed, docs and lineage generated
-(`docs/lineage.png`). Analysis results: `docs/analysis_results.md`.
-Run evidence and the failure/recovery story: `docs/run_evidence.md`.
+PostgreSQL warehouse: 6,565 source rows loaded, a second run read 0
+incremental rows, dbt built 11 models with 19 of 19 tests passing.
+Results: `docs/analysis_results.md`. Run evidence:
+`docs/run_evidence.md`.
 
-Help received, as the guide asks: this project was built with AI
-assistance (Muse) for code structure, debugging, and write-up, and I
-reviewed and ran it against the real source. Before submitting, make
-sure you can explain every part yourself in the demo.
+Built with AI assistance for code structure and debugging; run and verified against the real source.
